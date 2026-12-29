@@ -72,7 +72,7 @@ const NIV=[
  h:[['5a','Escribe tu plan de zona final','Si estoy arriba: aguanto. Si estoy abajo: me encierro, guardo mats y busco una kill de refresh. Si no puedo ganar: subo puestos.',10],
     ['5b','Mira 2 endgames','Cuenta cuántas veces disparan sin necesidad. Vas a ver que pocas.',25]],
  p:[['5c','Zone Wars en solo','Primeras 5 rondas: solo sobrevivir. Siguientes 5: buscar una kill de refresh.',40,'ffa'],
-    ['5d','Tus 2 primeros retakes','Doble rampa y subida envuelta, en la <a href="#retakes">escuela de retakes</a>. Uno fiable vale más que cinco a medias.',30,'bfree'],
+    ['5d','Tus 2 primeros retakes','Doble rampa y subida envuelta, en la <a href="#high">sección Ganar high</a>. Uno fiable vale más que cinco a medias.',30,'bfree'],
     ['5e','6 partidas buscando el top 10','Desde la zona 5, mira cuánto daño llevas por si se activa el surge.',120]],
  x:[['5f','Top 10 en 3 de 6 partidas'],['5g','Doble rampa con pared limpia 8 de 10 veces']],v:['end','surge']},
 {t:'Ensayo general',d:'3 ene',f:'2027-01-03',g:'Jugar un torneo de mentira y descansar.',
@@ -119,7 +119,7 @@ const NIV=[
  p:[['10c','Semana previa más ligera','Scrims cortos, dormir bien y nada de cambiar ajustes.',0],
     ['10d','Juega las rondas','Primero sumar puestos, después kills gratis.',360]],
  x:[['10e','Jugamos todas las partidas'],['10f','Revisamos juntos las 3 peores']],v:['end','trio']}];
-const DIA=[['a','Calentar 20 minutos','Mechanics V5, antes de la primera partida.'],['b','Salir apenas aparece la zona','Cuando el mapa muestre el círculo nuevo, di "zona nueva, salgo" y muévete ya.'],['c','Anotar por qué morí','Aquí abajo, un toque por partida.'],['d','Revisar 2 muertes','Retrocede 60 segundos en la repetición.'],['e','Responder las 3 calls del día','Entrena tu cabeza de IGL.'],['f','10 retakes lentos','El que te toca en la escuela de retakes.']];
+const DIA=[['a','Calentar 20 minutos','Mechanics V5, antes de la primera partida.'],['b','Salir apenas aparece la zona','Cuando el mapa muestre el círculo nuevo, di "zona nueva, salgo" y muévete ya.'],['c','Anotar por qué morí','Aquí abajo, un toque por partida.'],['d','Revisar 2 muertes','Retrocede 60 segundos en la repetición.'],['e','Responder las 3 calls del día','Entrena tu cabeza de IGL.'],['f','10 retakes lentos','El que te toca en Entrenar → Ganar high.']];
 const CAU=[['tarde','Salí tarde',2],['ruta','Mala ruta',2],['mats','Sin mats',3],['pelea','Perdí la pelea',4],['tercero','Me terceraron',4],['final','Zona final',5]];
 /* [situación, [opciones], correcta, explicación] */
 const QUIZ=[

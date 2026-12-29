@@ -5,7 +5,7 @@ const COMO={
 a:CAL,b:['Mira el minimapa cada vez que termina de cerrar la tormenta: aparece un círculo nuevo.','En ese segundo di "zona nueva, salgo". Decirlo te obliga a decidir y no quedarte looteando.','Empieza a moverte ahí mismo hacia ese círculo, aunque la tormenta todavía no avance.','Ve por el lado con menos gente. Lo que falte de loot o madera, tómalo de camino.'],
 c:['Al morir, abre esta página.','En "¿Por qué moriste?" toca una causa. Elige la primera que falló: si rotaste tarde y por eso perdiste la pelea, es "Salí tarde".'],
 d:REV,e:['Lee cada situación como si estuvieras en partida y decide en 5 segundos.','Lee la explicación aunque hayas acertado.'],
-f:['Abre la escuela de retakes y elige el que te toca.','Mira el modelo 3D paso a paso una vez.','En una isla de construcción, hazlo 10 veces lento, diciendo cada pieza en voz alta.'],
+f:['Abre Entrenar → Ganar high y elige la que te toca.','Mira el modelo 3D paso a paso una vez.','En una isla de construcción, hazlo 10 veces lento, diciendo cada pieza en voz alta.'],
 '1a':['Ajustes → Juego, baja hasta Repeticiones.','Activa "Grabar repeticiones".','Juega una partida y confirma que aparece en Carrera → Repeticiones.'],
 '1b':['Ajustes → Interfaz del juego: activa las estadísticas de depuración de red.','Juega una partida y mira ping y pérdida de paquetes en una pelea.','Si la pérdida no es 0 %: usa cable, pausa descargas y reinicia el router.','Si el ping salta mucho entre partidas, pasa a la tarea de región.'],
 '1c':['Ajustes → Juego → Idioma y región.','Elige Brasil en vez de Automático.','Si te deja elegir subregión, prueba una partida en cada una y quédate con la más estable.'],
@@ -28,7 +28,7 @@ f:['Abre la escuela de retakes y elige el que te toca.','Mira el modelo 3D paso 
 '5a':['Escribe 3 frases: qué haces con altura, en medio y abajo.','Decide desde qué puesto dejas de buscar kills y solo subes puestos. Por ejemplo, top 10.','Guárdalo en Coach → Hoja de partida.'],
 '5b':['Mira las 2 últimas zonas de la partida.','Cuenta cuántas veces cambian de caja y cuántas disparan.','Fíjate de dónde sacan mats: casi siempre de una kill de refresh.'],
 '5c':['Rondas 1 a 5: prohibido disparar primero. Muévete con la zona y conserva mats.','Rondas 6 a 10: busca a alguien débil que esté cerca, elimínalo y toma sus mats. Eso es una kill de refresh.'],
-'5d':['Abre la escuela de retakes y empieza por el 1.','10 lentos, 10 a velocidad normal y 10 contra alguien que tenga la altura.','Pasa al 2 solo cuando el 1 te salga 8 de 10.'],
+'5d':['Abre Entrenar → Ganar high y empieza por la 1.','10 lentos, 10 a velocidad normal y 10 contra alguien que tenga la altura.','Pasa al 2 solo cuando el 1 te salga 8 de 10.'],
 '5e':['Rota con el plan del nivel 2 y los mats del nivel 3.','Al entrar a la zona 5, revisa cuánto daño llevas.','Si llevas poco, dispara con el rifle desde tu caja a alguien lejano, sin salir.'],
 '6a':['En el juego abre Competir y busca Solo Ranked Cup.','Confirma región Brasil y convierte la hora a la de tu país.','Pon una alarma 40 minutos antes.'],
 '6b':['Abre Coach → Hoja de partida y llénala.','Tenla a la vista mañana, en papel o en el celular.'],
@@ -54,48 +54,6 @@ f:['Abre la escuela de retakes y elige el que te toca.','Mira el modelo 3D paso 
 '10c':['Máximo 90 minutos por día.','No cambies sensibilidad, teclas ni mouse.'],
 '10d':['Primeras partidas: sobrevivir y sumar.','Miren la tabla solo entre partidas.','Hablen de la siguiente partida, no de la anterior.']};
 
-/* ---- Retakes. Piezas: w=pared f=piso r=rampa c=cono, lado, x, y, nivel. "x:" = editar ---- */
-const RET=[
-{n:'Doble rampa con pared',para:'Subir recto cuando el rival está adelante y arriba.',lado:'Empieza por este',rival:[.5,3.3,3.1],
- s:[['Pon una pared entre tú y el rival. Siempre va antes que la rampa.',['wn000'],[.5,-.5,0]],
-    ['Pon la rampa detrás de la pared y empieza a subir.',['rn000'],[.5,.3,.25]],
-    ['Segunda rampa encima de tu cabeza. Si te disparan desde arriba, le pegan a ella.',['rn001'],[.5,.55,.5]],
-    ['Antes de llegar arriba, otra pared adelante, un nivel más alto.',['wn011'],[.5,.85,.8]],
-    ['Repite: rampa para subir y rampa de techo.',['rn011','rn012'],[.5,1.5,1.45]],
-    ['Al llegar a su altura, cierra con un cono antes de asomarte.',['c022'],[.5,1.9,1.8]]],
- err:'Subir con la rampa sola. Sin pared, te la rompen y caes.',vid:[['fexS1rZjJLY',151,'Cholo24k: subir con doble rampa'],['8M5Rn6Uese4',15,'Elburi1925: escaleras y paredes']]},
-{n:'Subida envuelta',para:'Subir cuando te disparan de lado o hay varios rivales.',lado:'La más segura',rival:[-1.5,2.6,3],
- s:[['Rampa hacia adelante.',['rn000'],[.5,.4,.35]],
-    ['Pared de abajo, al fondo: sostiene lo que vas a poner encima.',['wn010'],[.5,.6,.55]],
-    ['Gira la cámara en un solo movimiento: pared a un lado, al frente y al otro lado.',['ww011','wn011','we011'],[.5,.8,.75]],
-    ['Rampa adentro. Subes con tres lados cubiertos.',['rn011'],[.5,1.4,1.35]],
-    ['Rampa encima para cubrir la cabeza.',['rn012'],[.5,1.5,1.45]],
-    ['Edita la pared del lado contrario al rival y sal por ahí.',['x:we011'],[.75,1.5,1.45]]],
- err:'Olvidar la pared de atrás o de abajo: al editar se cae todo y tú también.',vid:[['cB9MD4zjdj8',143,'Hizyel: 4 paredes, escalera y cono'],['zJqcRpri54g',8,'Kru4z: la versión fundamental (inglés)']]},
-{n:'Cone-rush',para:'El rival está justo encima de ti.',lado:'Rival justo encima',rival:[.5,1.6,3.2],
- s:[['Pared del lado del rival.',['wn000'],[.5,.4,0]],
-    ['Cono sobre tu cabeza. Ya no te puede disparar hacia abajo.',['c001'],[.5,.4,.1]],
-    ['Edita el cono, salta por el hueco y párate encima.',['x:c001'],[.5,.4,1.2]],
-    ['Al caer: pared del lado del rival y otro cono arriba, sin pausa.',['wn001','c002'],[.5,.4,1.2]],
-    ['Edita, salta y repite. Cada cono protege al siguiente.',['x:c002','wn002'],[.5,.4,2.2]],
-    ['Ya están al mismo nivel: toma su pared y edita solo si es tuya.',['x:wn002'],[.5,.55,2.25]]],
- err:'Editar el cono y no poner el siguiente a tiempo. Ese hueco es un tiro gratis para él.',vid:[['8M5Rn6Uese4',173,'Elburi1925: variante en la que editas el cono']],nota:'La versión básica la saqué de una <a target="_blank" rel="noopener" href="https://gamertagmythras.com/blog/fortnite/fortnite-high-ground-retake-guide">guía escrita</a>. El video muestra una variante más larga.'},
-{n:'Side jump protegido',para:'Salir hacia un lado y ganar un nivel de un salto.',lado:'Necesita práctica',rival:[-1.7,.9,3],
- s:[['Rampa y sube hasta la mitad.',['rn000'],[.5,.55,.5]],
-    ['Cono encima de ti.',['c001'],[.5,.55,.5]],
-    ['Mira hacia arriba y pon 2 paredes a través del cono, del lado del rival.',['ww001','wn001'],[.5,.55,.5]],
-    ['Corre, salta al lado contrario y pon piso y rampa a la vez. Caes encima.',['f101','rn101'],[1.5,.5,1.45]],
-    ['Otra vez: cono y 2 paredes hacia el rival.',['c102','ww102','wn102'],[1.5,.5,1.45]],
-    ['Repite el salto o corta aquí y toma su pared.',['f202','rn202'],[2.5,.5,2.45]]],
- err:'Saltar hacia el rival. Si está a tu izquierda, sales por la derecha.',vid:[['cB9MD4zjdj8',461,'Hizyel: cono, 2 paredes y salto'],['AhgkXqVS30w',73,'CKZ_Ale: side jump protegido'],['fexS1rZjJLY',328,'Cholo24k: cono y side jump'],['8M5Rn6Uese4',4,'Elburi1925: el salto básico']]},
-{n:'Pared alta y cono',para:'El rival sube a tu lado. No solo ganas la altura: lo encierras.',lado:'Para rematar',rival:[.5,1.5,.9],
- s:[['Pared entre los dos y otras dos más arriba, mirando hacia el cielo.',['wn000','wn001','wn002'],[.5,-.2,0]],
-    ['Rampa hacia la pared y sube.',['rn000'],[.5,.55,.5]],
-    ['Edita una ventana en la pared del medio.',['x:wn001'],[.5,.7,.65]],
-    ['Sin mover la mira, pon un cono al fondo. Queda sobre su cabeza.',['c011'],[.5,.7,.65]],
-    ['Quedó encerrado y tú estás arriba. Dispara o toma su pared.',[],[.5,.8,.75]]],
- err:'Mover la mira después de editar: el cono te cae a ti.',vid:[['cB9MD4zjdj8',632,'Hizyel: pared alta y cono'],['AhgkXqVS30w',230,'CKZ_Ale: entrar a la caja']]}];
-const RCH=[['a','10 lentos sin huecos','Di cada pieza en voz alta.','bfree'],['b','8 de 10 a velocidad normal','Si fallas 3 seguidos, vuelve a lento.','bfree'],['c','5 de 10 contra alguien con altura','Pídele a tu dúo que se quede arriba y te dispare.','ret1']];
 const DEC=[['mats','Tengo 300 o más de mats',1],['vida','Tengo más de 100 de vida y escudo',1],['esc','Tengo escopeta cargada',1],['ang','Me está viendo o hay más equipos con ángulo',0],['zona','La zona me cierra o me saca de aquí',0]];
 
 /* ---- Islas nuevas ---- */
@@ -140,22 +98,4 @@ const CUR=[
 ['Metafy','Mercado de coaches','5 a 61 USD por sesión','Clases sueltas de muchos coaches; algunos dan una charla inicial gratis.','La calidad depende de cada coach.','https://metafy.gg/fortnite/sessions']];
 SRC.push(['Elburi1925: los mejores retakes (YouTube)','https://www.youtube.com/watch?v=8M5Rn6Uese4'],['Hizyel: 5 retakes fáciles (YouTube)','https://www.youtube.com/watch?v=cB9MD4zjdj8'],['CKZ_Ale: ganar siempre la altura (YouTube)','https://www.youtube.com/watch?v=AhgkXqVS30w'],['Cholo24k: 5 retakes (YouTube)','https://www.youtube.com/watch?v=fexS1rZjJLY'],['Kru4z: 10 retakes (YouTube, 2026)','https://www.youtube.com/watch?v=zJqcRpri54g'],['Guía de retakes (Gamertag Mythras)','https://gamertagmythras.com/blog/fortnite/fortnite-high-ground-retake-guide'],['Cuándo tomar altura (Fortnite3)','https://fortnite3.com/guides/retakes-and-high-ground-guide/'],['Islas de práctica activas (IslandAtlas)','https://islandatlas.net/en/best/practice/']);
 
-/* ---- Visor 3D ---- */
 const H3=.78;let yaw=-.55;
-function pieza(k,ed){const t=k[0],d=t==='c'||t==='f'?'':k[1],[x,y,z]=k.slice(t==='c'||t==='f'?1:2).split('').map(Number),a=z*H3,b=a+H3;
- if(t==='f')return[[[x,y,a],[x+1,y,a],[x+1,y+1,a],[x,y+1,a]]];
- if(t==='r')return[[[x,y,a],[x+1,y,a],[x+1,y+1,b],[x,y+1,b]]];
- if(t==='c'){const m=[x+.5,y+.5,a+H3*.62],q=[[x,y,a],[x+1,y,a],[x+1,y+1,a],[x,y+1,a]];return q.map((p,i)=>[p,q[(i+1)%4],m]).filter((_,i)=>!ed||i!==0)}
- const e={n:[[x,y+1],[x+1,y+1]],s:[[x,y],[x+1,y]],w:[[x,y],[x,y+1]],e:[[x+1,y],[x+1,y+1]]}[d],P=(u,v)=>[e[0][0]+(e[1][0]-e[0][0])*u,e[0][1]+(e[1][1]-e[0][1])*u,a+H3*v];
- const R=(u,v,U,V)=>[P(u,v),P(U,v),P(U,V),P(u,V)];
- return ed?[R(0,0,1,.3),R(0,.3,.32,.75),R(.68,.3,1,.75),R(0,.75,1,1)]:[R(0,0,1,1)]}
-function escena(i,st){const R=RET[i],all=new Map(),now=new Set();
- R.s.slice(0,st+1).forEach((s,j)=>s[1].forEach(k=>{const e=k.startsWith('x:'),q=e?k.slice(2):k;all.set(q,e);if(j===st)now.add(q)}));
- const pts=R.s.flatMap(s=>s[1]).map(k=>k.replace('x:','')).flatMap(k=>pieza(k)).flat().concat([R.rival]),c=[0,1,2].map(j=>(Math.min(...pts.map(p=>p[j]))+Math.max(...pts.map(p=>p[j])))/2);
- const sc=i===3||i===1?72:80,pt=.42,cy=Math.cos(yaw),sy=Math.sin(yaw);
- const pr=p=>{const X=p[0]-c[0],Y=p[1]-c[1],Z=p[2]-c[2],a=X*cy-Y*sy,b=X*sy+Y*cy;return[230+a*sc,185-(b*Math.sin(pt)+Z*Math.cos(pt))*sc,b*Math.cos(pt)-Z*Math.sin(pt)]};
- const it=[];all.forEach((ed,k)=>pieza(k,ed).forEach(q=>{const s=q.map(pr);it.push({d:s.reduce((a,p)=>a+p[2],0)/s.length,h:`<polygon points="${s.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" class="${now.has(k)?'np':'op'} ${k[0]}"/>`})}));
- const me=[...R.s[st][2]];me[2]=me[2]*H3+.18;const riv=[...R.rival];riv[2]=riv[2]*H3;
- for(const[p,cl,n]of[[me,'me','Tú'],[riv,'riv','Rival']]){const s=pr(p);it.push({d:s[2]-(cl==='me'?.35:0),h:`<g class="${cl}"><circle cx="${s[0].toFixed(1)}" cy="${s[1].toFixed(1)}" r="11"/><text x="${s[0].toFixed(1)}" y="${(s[1]-17).toFixed(1)}" text-anchor="middle">${n}</text></g>`})}
- const g=[];for(let x=-1;x<4;x++)for(let y=-1;y<4;y++){const s=[[x,y,0],[x+1,y,0],[x+1,y+1,0],[x,y+1,0]].map(pr);g.push(`<polygon class="gr" points="${s.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>`)}
- return g.join('')+it.sort((a,b)=>b.d-a.d).map(x=>x.h).join('')}
