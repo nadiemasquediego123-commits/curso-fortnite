@@ -24,7 +24,6 @@ const VID={
  pie:['Piece control','Quién es dueño de la pared y de la salida.','fortnite piece control tips box fight','Mecánicas'],
  wall:['Tomar paredes','El tiempo entre romper y poner.','fortnite wall take tutorial high ping','Mecánicas'],
  peek:['Right hand peek','Cuánto cuerpo muestran al disparar.','fortnite right hand peek tutorial','Mecánicas'],
- crush:['Retake con cone-rush','El orden de las piezas en cámara lenta.','fortnite cone rush retake tutorial','Mecánicas'],
  surge:['Daño para el storm surge','Cómo pegan sin exponerse.','fortnite storm surge tips pro','Endgame'],
  end:['Endgame de FNCS Brasil','Dónde están los 5 mejores equipos en la zona 6.','FNCS Brasil endgame 2026','Endgame'],
  trio:['Comms de tríos','Quién llama, quién informa y qué tan corto hablan.','fortnite pro trio comms FNCS','Endgame']};
@@ -45,7 +44,7 @@ const NIV=[
  h:[['2a','Elige una caída y 2 rutas','Una ruta si la zona sale cerca y otra si sale lejos. Escríbelas en una nota.',15],
     ['2b','Mira 2 rotaciones de pros y pausa','Antes de que se muevan, di por dónde irías tú. Después compara.',25]],
  p:[['2c','Túneles en build fights','20 túneles de conos y 10 tarps. Limpios primero, rápidos después.',25,'bf'],
-    ['2d','6 partidas con una sola regla','En el segundo en que aparece la zona, di en voz alta "zona nueva, salgo". Aunque te falte loot.',130],
+    ['2d','6 partidas con una sola regla','Apenas el mapa dibuja el círculo nuevo, empiezas a moverte. Aunque te falte loot.',130],
     ['2e','Revisa 2 muertes','Retrocede 60 segundos. ¿Cuándo salió la zona y cuándo saliste tú?',15]],
  x:[['2f','Salí a tiempo en 8 de 10 rotaciones'],['2g','Llegué a la zona 5 en la mitad de las partidas']],v:['rot','cone','tarp']},
 {t:'Nunca llegar vacío',d:'31 dic',f:'2026-12-31',g:'Rotar siempre con mats y curas, y salir rápido de tu caída.',
@@ -73,9 +72,9 @@ const NIV=[
  h:[['5a','Escribe tu plan de zona final','Si estoy arriba: aguanto. Si estoy abajo: me encierro, guardo mats y busco una kill de refresh. Si no puedo ganar: subo puestos.',10],
     ['5b','Mira 2 endgames','Cuenta cuántas veces disparan sin necesidad. Vas a ver que pocas.',25]],
  p:[['5c','Zone Wars en solo','Primeras 5 rondas: solo sobrevivir. Siguientes 5: buscar una kill de refresh.',40,'ffa'],
-    ['5d','Un solo retake: cone-rush','30 repeticiones. Con 80 de ping, uno fiable vale más que cinco a medias.',20,'bf'],
+    ['5d','Tus 2 primeros retakes','Doble rampa y subida envuelta, en la <a href="#retakes">escuela de retakes</a>. Uno fiable vale más que cinco a medias.',30,'bfree'],
     ['5e','6 partidas buscando el top 10','Desde la zona 5, mira cuánto daño llevas por si se activa el surge.',120]],
- x:[['5f','Top 10 en 3 de 6 partidas'],['5g','Cone-rush limpio 8 de 10 veces']],v:['end','surge','crush']},
+ x:[['5f','Top 10 en 3 de 6 partidas'],['5g','Doble rampa con pared limpia 8 de 10 veces']],v:['end','surge']},
 {t:'Ensayo general',d:'3 ene',f:'2027-01-03',g:'Jugar un torneo de mentira y descansar.',
  w:'El 4 empieza la universidad y también hay copa. Llegar descansado te da más puntos que 3 horas extra la noche antes.',
  now:'Calientas a veces',goal:'Misma rutina, a la misma hora de la copa',
@@ -120,7 +119,7 @@ const NIV=[
  p:[['10c','Semana previa más ligera','Scrims cortos, dormir bien y nada de cambiar ajustes.',0],
     ['10d','Juega las rondas','Primero sumar puestos, después kills gratis.',360]],
  x:[['10e','Jugamos todas las partidas'],['10f','Revisamos juntos las 3 peores']],v:['end','trio']}];
-const DIA=[['a','Calentar 20 minutos','Mechanics V5, antes de la primera partida.'],['b','Decir "zona nueva, salgo"','En todas las rotaciones de hoy.'],['c','Anotar por qué morí','Aquí abajo, un toque por partida.'],['d','Revisar 2 muertes','Retrocede 60 segundos en la repetición.'],['e','Responder las 3 calls del día','Entrena tu cabeza de IGL.']];
+const DIA=[['a','Calentar 20 minutos','Mechanics V5, antes de la primera partida.'],['b','Salir apenas aparece la zona','Cuando el mapa muestre el círculo nuevo, di "zona nueva, salgo" y muévete ya.'],['c','Anotar por qué morí','Aquí abajo, un toque por partida.'],['d','Revisar 2 muertes','Retrocede 60 segundos en la repetición.'],['e','Responder las 3 calls del día','Entrena tu cabeza de IGL.'],['f','10 retakes lentos','El que te toca en la escuela de retakes.']];
 const CAU=[['tarde','Salí tarde',2],['ruta','Mala ruta',2],['mats','Sin mats',3],['pelea','Perdí la pelea',4],['tercero','Me terceraron',4],['final','Zona final',5]];
 /* [situación, [opciones], correcta, explicación] */
 const QUIZ=[
